@@ -6,7 +6,15 @@
 		
 		effect_starting_technology_tier_1_tech = yes
 		
-		set_market_capital = STATE_MASSACHUSETTS		
+		set_market_capital = STATE_MASSACHUSETTS
+		set_export_tariff_level = {
+			goods = g:fabric
+			level = no_tariffs_or_subventions
+		}
+		set_import_tariff_level = {
+			goods = g:sulfur
+			level = no_tariffs_or_subventions
+		}
 		
 		set_variable = monroe_doctrine
 		
@@ -63,6 +71,8 @@
 		add_journal_entry = { type = je_texas_usa }
 		add_journal_entry = { type = je_acw_countdown }
 		add_journal_entry = { type = je_seminole_wars }
+		add_journal_entry = { type = je_liberalism_2 }
+		add_journal_entry = { type = je_liberalism_3 }
 
 		add_modifier = {
 			name = missouri_compromise

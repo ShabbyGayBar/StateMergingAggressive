@@ -79,8 +79,8 @@ company_schneider_creusot = {
 	}
 
 	extension_building_types = {
-		building_automotive_industry
-		building_shipyard
+		building_electrics_industry
+		building_tooling_workshop
 	}
 
 	possible_prestige_goods = {
@@ -101,6 +101,10 @@ company_schneider_creusot = {
 
 	possible = {
 		has_technology_researched = steelworking
+		any_scope_state = {
+			state_region = s:STATE_NORMANDY
+			is_incorporated = yes
+		}
 		has_building_levels_in_state_region = {
 			region = STATE_NORMANDY
 			building = building_steel_mill
@@ -185,6 +189,10 @@ company_dmc = {
 	}
 
 	possible = {
+		any_scope_state = {
+			state_region = s:STATE_NORMANDY
+			is_incorporated = yes
+		}
 		has_building_levels_in_state_region = {
 			region = STATE_NORMANDY
 			building = building_textile_mill
@@ -242,6 +250,7 @@ company_cgv = {
 
 	extension_building_types = {
 		building_food_industry
+		building_glassworks
 	}
 
 	possible_prestige_goods = {
@@ -257,6 +266,10 @@ company_cgv = {
 
 	possible = {
 		has_technology_researched = joint_stock_companies
+		any_scope_state = {
+			state_region = s:STATE_NORMANDY
+			is_incorporated = yes
+		}
 		has_building_levels_in_state_region = {
 			region = STATE_NORMANDY
 			building = building_vineyard
@@ -271,7 +284,7 @@ company_cgv = {
 	}
 
 	ai_will_do = {
-		has_technology_researched = central_planning
+		has_technology_researched = joint_stock_companies
 		any_scope_state = {
 			state_region = s:STATE_NORMANDY
 			is_incorporated = yes
@@ -297,6 +310,7 @@ company_cgv = {
 company_saint_etienne = {
 	icon = "gfx/interface/icons/company_icons/historical_company_icons/france_saint_etienne.dds"
 	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_manufacturing_heavy.dds"
+	category = bureaucrat_owned
 
 	flavored_company = yes
 
@@ -330,6 +344,10 @@ company_saint_etienne = {
 
 	possible = {
 		has_technology_researched = bolt_action_rifles
+		any_scope_state = {
+			state_region = s:STATE_PROVENCE
+			is_incorporated = yes
+		}
 		has_building_levels_in_state_region = {
 			region = STATE_PROVENCE
 			building = building_arms_industry
@@ -387,6 +405,7 @@ company_fcm = {
 
 	extension_building_types = {
 		building_steel_mill
+		building_port
 	}
 
 	potential = {
@@ -403,6 +422,10 @@ company_fcm = {
 
 	possible = {
 		has_technology_researched = ironclad_tech
+		any_scope_state = {
+			state_region = s:STATE_PROVENCE
+			is_incorporated = yes
+		}
 		has_building_levels_in_state_region = {
 			region = STATE_PROVENCE
 			building = building_shipyard
@@ -474,6 +497,10 @@ company_mines_anzin = {
 	}
 
 	possible = {
+		any_scope_state = {
+			state_region = s:STATE_NORMANDY
+			is_incorporated = yes
+		}
 		has_building_levels_in_state_region = {
 			region = STATE_NORMANDY
 			building = building_coal_mine

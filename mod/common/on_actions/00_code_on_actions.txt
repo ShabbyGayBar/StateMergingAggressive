@@ -1398,6 +1398,19 @@ on_character_death = {
 				remove_variable = je_tp_fav_rasputin_complete_var
 			}
 		}
+		if = { # clear favorite event variables if a favorite dies
+			limit = {
+				has_role = character_role_favorite
+				OR = {
+					has_variable = favorite_character_lobby_var
+					has_variable = favorite_character_scandal_var
+					has_variable = favorite_character_law_var
+				}
+			}
+			remove_variable = favorite_character_lobby_var
+			remove_variable = favorite_character_scandal_var
+			remove_variable = favorite_character_law_var
+		}
 	}
 }
 
@@ -1575,6 +1588,7 @@ on_new_ruler = {
 					has_role = character_role_favorite
 				}
 				remove_character_role = favorite
+				retire_character_if_should_be_culled = { hidden = yes }
 			}
 		}
 	}
@@ -2409,20 +2423,6 @@ on_diplo_play_war_start = {
 }
 
 # Root = Diplomatic Play
-on_diplo_play_subject_released = {
-	effect = {
-		post_notification = diplo_play_subject_released_notification
-	}
-}
-
-# Root = Diplomatic Play
-on_diplo_play_subject_released_overlord = {
-	effect = {
-		post_notification = diplo_play_subject_released_overlord_notification
-	}
-}
-
-# Root = Diplomatic Play
 # country = Country switched to
 # previous = Country switched from
 on_diplo_play_switch_sides = {
@@ -2572,6 +2572,12 @@ on_law_enactment_started = {
 			}
 			set_variable = unanimity_achievement_possible
 		}
+		if = {
+			limit = {
+				has_variable = sps_dominant_party_ig_var
+			}
+			remove_variable = sps_dominant_party_ig_var
+		}
 	}
 }
 
@@ -2586,6 +2592,12 @@ on_law_checkpoint_success = {
 			}
 			trigger_event = { id = law_notification.4 days = 0 }
 		}
+	}
+	events = {
+		single_party_state.8
+	}
+	on_actions = {
+		sps_law_checkpoint_cancellation
 	}
 }
 
@@ -2701,6 +2713,12 @@ on_law_checkpoint_advance = {
 		10 = subjecthood_events.3
 		10 = subjecthood_events.4
 	}
+	events = {
+		single_party_state.8
+	}
+	on_actions = {
+		sps_law_checkpoint_cancellation
+	}
 }
 
 # Root = owner Country of the Law
@@ -2807,10 +2825,14 @@ on_law_checkpoint_debate = {
 		10 = subjecthood_events.2
 	}
 	events = {
+		single_party_state.8
 		tanzimat_events.1
 		tanzimat_events.2
 		tanzimat_events.4
 		tanzimat_events.10
+	}
+	on_actions = {
+		sps_law_checkpoint_cancellation
 	}
 }
 
@@ -2912,6 +2934,35 @@ on_law_checkpoint_stall = {
 		10 = labour_associations_events.5
 		10 = subjecthood_events.1
 		10 = subjecthood_events.5
+	}
+	on_actions = {
+		sps_law_checkpoint_cancellation
+	}
+}
+
+# Triggered by on_law_checkpoint_success, on_law_checkpoint_advance, on_law_checkpoint_debate and on_law_checkpoint_stall
+# Root = owner Country of the Law
+sps_law_checkpoint_cancellation = {
+	trigger = {
+		is_enacting_law = law_type:law_single_party_state
+		OR = {
+			var:sps_dominant_party_ig_var ?= {
+				party ?= {
+					party_has_insurrectionary_member = yes
+				}
+			}
+			NOT = {
+				any_interest_group = {
+					is_in_government = yes
+					party ?= {
+						party_has_insurrectionary_member = no
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		trigger_event = { id = single_party_state.9 days = 1 }
 	}
 }
 
@@ -3088,6 +3139,22 @@ on_law_activated = {
 		}
 		if = {
 			limit = {
+				OR = {
+					type = law_type:law_autocracy
+					type = law_type:law_bakufu
+					type = law_type:law_neo_absolutism
+					type = law_type:law_oligarchy
+					type = law_type:law_organic_regulation
+					type = law_type:law_landed_voting
+					type = law_type:law_wealth_voting
+				}
+			}
+			owner ?= {
+				clear_springtime_revolution_variables = yes
+			}
+		}
+		if = {
+			limit = {
 				c:BRZ ?= {
 					has_journal_entry = je_matter_of_slavery
 					OR = {
@@ -3161,6 +3228,7 @@ on_law_activated = {
 						has_role = character_role_favorite
 					}
 					remove_character_role = favorite
+					retire_character_if_should_be_culled = { hidden = yes }
 				}
 			}
 		}
@@ -4080,7 +4148,7 @@ on_state_incorporation = {
 	}
 }
 on_state_owner_change = {
-	on_actions = { ip4_lands_of_anarchy_remove_on_state_lost chartering_the_stanitsas_state_gained }
+	on_actions = { ip4_lands_of_anarchy_remove_on_state_lost chartering_the_stanitsas_state_gained separatist_arms_caches_remove_on_state_lost }
 	effect = {
 		evaluate_and_assign_state_hub_dynamic_names = yes # All dynamic naming is handled by this scripted effect
 
@@ -4122,6 +4190,17 @@ on_state_owner_change = {
 		}
 	}
 }
+# Triggered by on_state_owner_change
+# Root = state
+separatist_arms_caches_remove_on_state_lost = {
+	trigger = {
+		has_modifier = separatist_arms_caches
+	}
+	effect = {
+		remove_modifier = separatist_arms_caches
+	}
+}
+
 on_state_created = {
 	on_actions = { chartering_the_stanitsas_state_gained }
 	effect = {
@@ -4479,12 +4558,14 @@ on_become_subject = {
 			}
 			remove_modifier = modifier_not_recognized_by_spain
 		}
+		tsarpoints_update_subject_decrees = yes
 	}
 }
 
 # Root = country
 on_become_independent = {
 	effect = {
+		tsarpoints_update_subject_decrees = yes
 		every_scope_state = {
 			evaluate_and_assign_state_hub_dynamic_names = yes # All dynamic naming is handled by this scripted effect
 		}

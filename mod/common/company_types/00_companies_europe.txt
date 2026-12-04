@@ -593,6 +593,10 @@ company_ericsson = {
 
 	possible = {
 		has_technology_researched = telephone
+		any_scope_state = {
+			state_region = s:STATE_SVEALAND
+			is_incorporated = yes
+		}
 		has_building_levels_in_state_region = {
 			region = STATE_SVEALAND
 			building = building_electrics_industry
@@ -828,6 +832,10 @@ company_aker_mek = {
 
 	possible = {
 		has_technology_researched = gantry_cranes
+		any_scope_state = {
+			state_region = s:STATE_SVEALAND
+			is_incorporated = yes
+		}
 		has_building_levels_in_state_region = {
 			region = STATE_SVEALAND
 			building = building_shipyard
@@ -907,6 +915,10 @@ company_nokia = {
 
 	possible = {
 		has_technology_researched = atmospheric_engine
+		any_scope_state = {
+			state_region = s:STATE_UUSIMAA
+			is_incorporated = yes
+		}
 		has_building_levels_in_state_region = {
 			region = STATE_UUSIMAA
 			building = building_paper_mill
@@ -974,6 +986,10 @@ company_ursus = {
 
 	possible = {
 		has_technology_researched = combustion_engine
+		any_scope_state = {
+			state_region = s:STATE_WEST_PRUSSIA
+			is_incorporated = yes
+		}
 		has_building_levels_in_state_region = {
 			region = STATE_WEST_PRUSSIA
 			building = building_motor_industry
@@ -1246,6 +1262,10 @@ company_altos_hornos_de_vizcaya = {
 
 	possible = {
 		has_technology_researched = steelworking
+		any_scope_state = {
+			state_region = s:STATE_CATALONIA
+			is_incorporated = yes
+		}
 		has_building_levels_in_state_region = {
 			region = STATE_CATALONIA
 			building = building_steel_mill
@@ -1324,6 +1344,10 @@ company_duro_y_compania = {
 
 	possible = {
 		has_technology_researched = steelworking
+		any_scope_state = {
+			state_region = s:STATE_CATALONIA
+			is_incorporated = yes
+		}
 		has_building_levels_in_state_region = {
 			region = STATE_CATALONIA
 			building = building_coal_mine
@@ -1402,6 +1426,10 @@ company_espana_industrial = {
 
 	possible = {
 		has_technology_researched = cotton_gin
+		any_scope_state = {
+			state_region = s:STATE_CATALONIA
+			is_incorporated = yes
+		}
 		has_building_levels_in_state_region = {
 			region = STATE_CATALONIA
 			building = building_textile_mill
@@ -1440,6 +1468,7 @@ company_espana_industrial = {
 company_trubia = {
 	icon = "gfx/interface/icons/company_icons/historical_company_icons/spain_fabrica_de_armas_de_trubia.dds"
 	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_manufacturing_heavy.dds"
+	category = bureaucrat_owned
 
 	flavored_company = yes
 
@@ -1480,6 +1509,10 @@ company_trubia = {
 
 	possible = {
 		has_technology_researched = gunsmithing
+		any_scope_state = {
+			state_region = s:STATE_CATALONIA
+			is_incorporated = yes
+		}
 		has_building_levels_in_state_region = {
 			region = STATE_CATALONIA
 			building = building_arms_industry
@@ -1519,6 +1552,7 @@ company_trubia = {
 company_zastava = {
 	icon = "gfx/interface/icons/company_icons/historical_company_icons/zastava.dds"
 	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_manufacturing_heavy.dds"
+	category = bureaucrat_owned
 
 	flavored_company = yes
 
@@ -1558,6 +1592,10 @@ company_zastava = {
 
 	possible = {
 		has_technology_researched = gunsmithing
+		any_scope_state = {
+			state_region = s:STATE_ATTICA
+			is_incorporated = yes
+		}
 		has_building_levels_in_state_region = {
 			region = STATE_ATTICA
 			building = building_arms_industry
@@ -1722,6 +1760,10 @@ company_ap_moller = {
 	}
 
 	possible = {
+		any_scope_state = {
+			state_region = s:STATE_SVEALAND
+			is_incorporated = yes
+		}
 		has_building_levels_in_state_region = {
 			region = STATE_SVEALAND
 			building = building_shipyard
@@ -1855,6 +1897,10 @@ company_romanian_star = {
 
 	possible = {
 		has_technology_researched = pumpjacks
+		any_scope_state = {
+			state_region = s:STATE_BESSARABIA
+			is_incorporated = yes
+		}
 		has_building_levels_in_state_region = {
 			region = STATE_BESSARABIA
 			building = building_oil_rig

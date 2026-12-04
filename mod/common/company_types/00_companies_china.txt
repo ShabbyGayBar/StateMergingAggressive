@@ -2,6 +2,7 @@
 company_kaiping_mining = {
 	icon = "gfx/interface/icons/company_icons/historical_company_icons/chinese_kaiping_mining_company.dds"
 	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_mining.dds"
+	category = bureaucrat_owned
 
 	flavored_company = yes
 
@@ -128,6 +129,10 @@ company_hanyang_arsenal = {
 
 	possible = {
 		has_technology_researched = breech_loading_artillery
+		any_scope_state = {
+			state_region = s:STATE_GUANGDONG
+			is_incorporated = yes
+		}
 		has_building_levels_in_state_region = {
 			region = STATE_GUANGDONG
 			building = building_arms_industry
@@ -199,6 +204,10 @@ company_foochow_arsenal = {
 	possible = {
 		has_technology_researched = ironclad_tech
 		has_technology_researched = gantry_cranes
+		any_scope_state = {
+			state_region = s:STATE_GUANGDONG
+			is_incorporated = yes
+		}
 		has_building_levels_in_state_region = {
 			region = STATE_GUANGDONG
 			building = building_shipyard
@@ -270,6 +279,10 @@ company_jingdezhen = {
 
 	possible = {
 		has_technology_researched = chemical_bleaching
+		any_scope_state = {
+			state_region = s:STATE_GUANGDONG
+			is_incorporated = yes
+		}
 		has_building_levels_in_state_region = {
 			region = STATE_GUANGDONG
 			building = building_glassworks

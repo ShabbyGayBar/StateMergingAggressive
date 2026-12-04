@@ -40,7 +40,11 @@ company_ilva = {
 	}
 
 	possible = {
-		has_technology_researched = arc_welding
+		has_technology_researched = open_hearth_process
+		any_scope_state = {
+			state_region = s:STATE_LAZIO
+			is_incorporated = yes
+		}
 		has_building_levels_in_state_region = {
 			region = STATE_LAZIO
 			building = building_steel_mill
@@ -203,6 +207,10 @@ company_ricordi = {
 	}
 
 	possible = {
+		any_scope_state = {
+			state_region = s:STATE_LAZIO
+			is_incorporated = yes
+		}
 		has_building_levels_in_state_region = {
 			region = STATE_LAZIO
 			building = building_art_academy
@@ -353,6 +361,10 @@ company_stt = {
 
 	possible = {
 		has_technology_researched = gantry_cranes
+		any_scope_state = {
+			state_region = s:STATE_LAZIO
+			is_incorporated = yes
+		}
 		has_building_levels_in_state_region = {
 			region = STATE_LAZIO
 			building = building_shipyard

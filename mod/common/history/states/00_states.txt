@@ -544,12 +544,12 @@
 
         create_state = {
             country = c:SAS
-            owned_provinces = { xD0A0D0 x4064E2 xE5B909 xC58F87 }
+            owned_provinces = { xD0A0D0 x4064E2 xE5B909 xC58F87 xD67B75 }
         }
 
         create_state = {
             country = c:KAU
-            owned_provinces = { xD53092 xC7963D x45A37A xD67B75 }
+            owned_provinces = { xD53092 xC7963D x45A37A }
         }
 
         create_state = {
@@ -2925,6 +2925,7 @@
         add_homeland = cu:pashtun
         add_homeland = cu:tajik
         add_homeland = cu:hazara
+        add_homeland = cu:kho
         add_homeland = cu:uzbek
         add_claim = c:PER
         add_claim = c:BIC
@@ -3242,6 +3243,7 @@
         add_homeland = cu:tibetan
         add_homeland = cu:nepali
         add_homeland = cu:kashmiri
+        add_homeland = cu:kho
         add_homeland = cu:mongol
         add_claim = c:BIC
         add_claim = c:KAS

@@ -4089,7 +4089,7 @@ REPLACE:je_great_game_control = {
 	icon = "gfx/interface/icons/objectives/great_game.dds"
 
 	group = je_group_great_game
-	dlc = dlc010
+	dlc = { dlc010 dlc019 }
 	context = none # so this JE within je_group_great_game doesn't inherit: context = country
 
 	activation_description = {
@@ -4240,6 +4240,15 @@ REPLACE:je_great_game_control = {
 			else = {
 				value = "gg_russia_green_2"
 			}
+		}
+		else_if = {
+			limit = {
+				OR = {
+					is_in_geographic_region = geographic_region_central_asia
+					is_in_geographic_region = geographic_region_greater_persia
+				}
+			}
+			value = "white"
 		}
 	}
 
@@ -4415,7 +4424,11 @@ REPLACE:je_great_game_control = {
 				custom_tooltip = {
 					text = great_game_complete_tt
 					any_country_in_caucasus_old = {
-						count = all
+						filter = {
+							NOT = {
+								is_country_type = decentralized
+							}
+						}
 						OR = {
 							this.power_bloc ?= {
 								c:GBR ?= this.power_bloc_leader
@@ -4424,9 +4437,14 @@ REPLACE:je_great_game_control = {
 								c:RUS ?= this.power_bloc_leader
 							}
 						}
+						count = all
 					}
 					any_country_in_central_asia = {
-						count = all
+						filter = {
+							NOT = {
+								is_country_type = decentralized
+							}
+						}
 						OR = {
 							this.power_bloc ?= {
 								c:GBR ?= this.power_bloc_leader
@@ -4435,9 +4453,14 @@ REPLACE:je_great_game_control = {
 								c:RUS ?= this.power_bloc_leader
 							}
 						}
+						count = all
 					}
 					any_country_in_greater_persia = {
-						count = all
+						filter = {
+							NOT = {
+								is_country_type = decentralized
+							}
+						}
 						OR = {
 							this.power_bloc ?= {
 								c:GBR ?= this.power_bloc_leader
@@ -4446,6 +4469,7 @@ REPLACE:je_great_game_control = {
 								c:RUS ?= this.power_bloc_leader
 							}
 						}
+						count = all
 					}
 				}
 				c:GBR ?= {
@@ -4474,6 +4498,9 @@ REPLACE:je_great_game_control = {
 					}
 					c:RUS ?= {
 						trigger_event = { id = gg_core.1 popup = yes }
+						hidden_effect = {
+							set_variable = achievement_great_game_no_re
+						}
 					}
 				}
 				if = {
@@ -4535,15 +4562,10 @@ REPLACE:je_great_game_control = {
 					}
 					c:GBR ?= {
 						trigger_event = { id = gg_core.1 popup = yes }
+						hidden_effect = {
+							set_variable = achievement_great_game_no_re
+						}
 					}
-				}
-			}
-			hidden_effect = {
-				c:GBR ?= {
-					set_variable = achievement_great_game_no_re
-				}
-				c:RUS ?= {
-					set_variable = achievement_great_game_no_re
 				}
 			}
 			je_great_game_control_cleanup = yes
@@ -4759,7 +4781,7 @@ REPLACE:je_chinese_concessions = {
 	icon = "gfx/interface/icons/objectives/great_game.dds"
 
 	group = je_group_great_game
-	dlc = dlc010
+	dlc = { dlc010 dlc019 }
 
 	activation_description = {
 		custom_tooltip = je_chinese_concessions_activation_tt
@@ -4864,7 +4886,7 @@ REPLACE:je_acquire_korean_protectorate = {
 	icon = "gfx/interface/icons/objectives/great_game.dds"
 
 	group = je_group_great_game
-	dlc = dlc010
+	dlc = { dlc010 dlc019 }
 
 	activation_description = {
 		custom_tooltip = je_acquire_korean_protectorate_activation_tt
@@ -4965,7 +4987,7 @@ REPLACE:je_disrupt_russian_caucasus = {
 	icon = "gfx/interface/icons/objectives/great_game.dds"
 
 	group = je_group_great_game
-	dlc = dlc010
+	dlc = { dlc010 dlc019 }
 
 	activation_description = {
 		custom_tooltip = je_disrupt_russian_caucasus_activation_tt
@@ -5049,7 +5071,7 @@ REPLACE:je_counter_russian_pacific_influence = {
 	icon = "gfx/interface/icons/objectives/great_game.dds"
 
 	group = je_group_great_game
-	dlc = dlc010
+	dlc = { dlc010 dlc019 }
 
 	activation_description = {
 		custom_tooltip = je_counter_russian_pacific_influence_activation_tt
@@ -5145,7 +5167,7 @@ REPLACE:je_consolidate_british_india = {
 	icon = "gfx/interface/icons/objectives/great_game.dds"
 
 	group = je_group_great_game
-	dlc = dlc010
+	dlc = { dlc010 dlc019 }
 
 	activation_description = {
 		custom_tooltip = je_consolidate_british_india_activation_tt
@@ -5262,7 +5284,7 @@ REPLACE:je_pamir_expedition_objective = {
 	icon = "gfx/interface/icons/objectives/great_game.dds"
 
 	group = je_group_great_game
-	dlc = dlc010
+	dlc = { dlc010 dlc019 }
 
 	activation_description = {
 		custom_tooltip = je_pamir_expedition_objective_activation_tt
@@ -5398,7 +5420,7 @@ REPLACE:je_maintain_afghan_protectorate = {
 	icon = "gfx/interface/icons/objectives/great_game.dds"
 
 	group = je_group_great_game
-	dlc = dlc010
+	dlc = { dlc010 dlc019 }
 
 	activation_description = {
 		custom_tooltip = je_maintain_afghan_protectorate_activation_tt
@@ -5694,7 +5716,7 @@ REPLACE:je_secure_influence_over_persia = {
 	icon = "gfx/interface/icons/objectives/great_game.dds"
 
 	group = je_group_great_game
-	dlc = dlc010
+	dlc = { dlc010 dlc019 }
 
 	activation_description = {
 		custom_tooltip = je_secure_influence_over_persia_activation_tt
@@ -5931,7 +5953,7 @@ REPLACE:je_consolidate_persia = {
 	icon = "gfx/interface/icons/objectives/great_game.dds"
 
 	group = je_group_great_game
-	dlc = dlc010
+	dlc = { dlc010 dlc019 }
 
 	activation_description = {
 		custom_tooltip = je_consolidate_persia_activation_tt
@@ -5998,7 +6020,7 @@ REPLACE:je_achieve_sovereignty = {
 	icon = "gfx/interface/icons/objectives/great_game.dds"
 
 	group = je_group_great_game
-	dlc = dlc010
+	dlc = { dlc010 dlc019 }
 
 	activation_description = {
 		custom_tooltip = je_achieve_sovereignty_activation_tt
@@ -9798,7 +9820,7 @@ REPLACE:je_consolidate_afghanistan = {
 	icon = "gfx/interface/icons/event_icons/event_map.dds"
 
 	group = je_group_great_game
-	dlc = dlc010
+	dlc = { dlc010 dlc019 }
 
 	activation_description = {
 		always = yes
@@ -11038,7 +11060,7 @@ REPLACE:je_eastern_frontier = {
 	icon = "gfx/interface/icons/event_icons/event_map.dds"
 
 	group = je_group_great_game
-	dlc = dlc010
+	dlc = { dlc010 dlc019 }
 
 	activation_description = {
 		custom_tooltip = je_eastern_frontier_activation_tt
@@ -11251,7 +11273,7 @@ REPLACE:je_caucasian_war = {
     icon = "gfx/interface/icons/event_icons/event_raiding.dds"
 
     group = je_group_global_international_situations
-    dlc = dlc010
+    dlc = { dlc010 dlc019 }
 
     activation_description = {
         always = yes
@@ -11983,7 +12005,7 @@ REPLACE:je_pacify_the_steppes = {
     icon = "gfx/interface/icons/event_icons/event_military.dds"
 
     group = je_group_russia_expansion
-    dlc = dlc010
+    dlc = { dlc010 dlc019 }
     context = none
 
     activation_description = {
@@ -12284,7 +12306,7 @@ REPLACE:je_the_last_kazakh_khan = {
     icon = "gfx/interface/icons/event_icons/event_military.dds"
 
     group = je_group_russia_expansion
-    dlc = dlc010
+    dlc = { dlc010 dlc019 }
 
     activation_description = {
         always = yes
@@ -12374,7 +12396,7 @@ REPLACE:je_conquest_of_central_asia = {
     icon = "gfx/interface/icons/event_icons/event_military.dds"
 
     group = je_group_russia_expansion
-    dlc = dlc010
+    dlc = { dlc010 dlc019 }
 
     activation_description = {
         always = yes
@@ -22932,6 +22954,14 @@ REPLACE:je_ukraine_cultural_renaissance = {
 				factor = "culture_percent_state(cu:ukrainian)"
             }
 		}
+		else_if = {
+			limit = {
+				state_region = { # Just in case
+					is_homeland = cu:ukrainian
+				}
+			}
+			value = "white"
+		}
 	}
 
 	map_color_second = {
@@ -23340,6 +23370,14 @@ REPLACE:je_belarus_cultural_renaissance = {
 				factor = "culture_percent_state(cu:byelorussian)"
             }
 		}
+		else_if = {
+			limit = {
+				state_region = { # Just in case
+					is_homeland = cu:byelorussian
+				}
+			}
+			value = "white"
+		}
 	}
 
 	map_tooltip = {
@@ -23433,9 +23471,21 @@ REPLACE:je_congress_poland = {
 	}
 
 	immediate_all_involved = {
-		trigger_event = {
-			id = congress_poland.5
-			popup = yes
+		if = {
+			limit = {
+				c:POL ?= this
+			}
+			trigger_event = {
+				id = congress_poland.5
+				popup = yes
+			}
+		}
+		else = {
+			trigger_event = {
+				id = congress_poland.5
+				popup = yes
+				days = 7
+			}
 		}
 	}
 
@@ -23563,6 +23613,10 @@ REPLACE:je_congress_poland = {
 			}
 			scope:congress_poland_scope = {
 				change_subject_type = subject_type_personal_union
+				add_modifier = {
+					name = congress_poland_white_guarantee
+					days = long_modifier_time
+				}
 				remove_primary_culture = cu:russian
 				if = {
 					limit = {
@@ -23835,56 +23889,36 @@ REPLACE:je_tsarpoints_master = {
 					text = remove_upgraded_decrees_tt
 					remove_variable = tsarpoints_upgraded_promote_social_mobility
 					hidden_effect = {
-						replace_decree = {
-							from = decree_promote_social_mobility_tsarpoints
-							to = decree_promote_social_mobility
-						}
+						tsarpoints_replace_decree = { FROM = decree_promote_social_mobility_tsarpoints TO = decree_promote_social_mobility }
 					}
 					remove_variable = tsarpoints_upgraded_promote_national_values
 					hidden_effect = {
-						replace_decree = {
-							from = decree_promote_national_values_tsarpoints
-							to = decree_promote_national_values
-						}
+						tsarpoints_replace_decree = { FROM = decree_promote_national_values_tsarpoints TO = decree_promote_national_values }
 					}
 					remove_variable = tsarpoints_upgraded_encourage_manufacturing_industry
 					hidden_effect = {
-						replace_decree = {
-							from = decree_encourage_manufacturing_industry_tsarpoints
-							to = decree_encourage_manufacturing_industry
-						}
+						tsarpoints_replace_decree = { FROM = decree_encourage_manufacturing_industry_tsarpoints TO = decree_encourage_manufacturing_industry }
 					}
 					remove_variable = tsarpoints_upgraded_encourage_agricultural_industry
 					hidden_effect = {
-						replace_decree = {
-							from = decree_encourage_agricultural_industry_tsarpoints
-							to = decree_encourage_agricultural_industry
-						}
+						tsarpoints_replace_decree = { FROM = decree_encourage_agricultural_industry_tsarpoints TO = decree_encourage_agricultural_industry }
 					}
 					remove_variable = tsarpoints_upgraded_encourage_resource_industry
 					hidden_effect = {
-						replace_decree = {
-							from = decree_encourage_resource_industry_tsarpoints
-							to = decree_encourage_resource_industry
-						}
+						tsarpoints_replace_decree = { FROM = decree_encourage_resource_industry_tsarpoints TO = decree_encourage_resource_industry }
 					}
 					remove_variable = tsarpoints_upgraded_greener_grass_campaign
 					hidden_effect = {
-						replace_decree = {
-							from = decree_greener_grass_campaign_tsarpoints
-							to = decree_greener_grass_campaign
-						}
+						tsarpoints_replace_decree = { FROM = decree_greener_grass_campaign_tsarpoints TO = decree_greener_grass_campaign }
 					}
 					remove_variable = tsarpoints_upgraded_enlistment_efforts
 					hidden_effect = {
-						replace_decree = {
-							from = decree_enlistment_efforts_tsarpoints
-							to = decree_enlistment_efforts
-						}
+						tsarpoints_replace_decree = { FROM = decree_enlistment_efforts_tsarpoints TO = decree_enlistment_efforts }
 					}
 				}
 			}
 			je_tsarpoints_cleanup_master_variables = yes
+			je_tsarpoints_cleanup_master_modifiers = yes
 		}
 		event_outcome_effect_desc = {
 			header = tsarpoints_events.1.a
@@ -23899,9 +23933,18 @@ REPLACE:je_tsarpoints_master = {
 		event_outcome_effect_desc = {
 			header = tsarpoints_events.1.b
 	        effect = { # any changes to tsarpoints_events.1.b effects must be updated here
-				add_radicals = {
-					value = medium_radicals
-					pop_type = aristocrats
+				every_interest_group = {
+					limit = { has_ideology = ideology:ideology_anti_clerical }
+					add_modifier = {
+						name = modifier_dirge_of_third_rome_bonus
+						days = normal_modifier_time
+					}
+				}
+				ig:ig_devout ?= {
+					add_modifier = {
+						name = modifier_dirge_of_third_rome_penalty
+						days = normal_modifier_time
+					}
 				}
 				custom_tooltip_no_bullet = remove_upgraded_decrees_tt
 	        }
@@ -24083,10 +24126,26 @@ REPLACE:je_tp_tsar_gendarme_of_europe = { # Nicholas I
 		}
 		else_if = {
 			limit = {
+				OR = {
+					c:RUS ?= owner
+					owner.top_overlord ?= c:RUS
+				}
 				is_in_geographic_region = geographic_region_diocese_of_kamchatka
 				je_tp_gendarme_of_europe_state_is_sufficiently_orthodox = yes
 			}
 			value = "emperor_and_autocrat_orthodox_purple"
+		}
+		else_if = {
+			limit = {
+				owner ?= {
+					OR = {
+						is_in_geographic_region = geographic_region_europe
+						c:RUS ?= this
+						is_subject_of = c:RUS
+					}
+				}
+			}
+			value = "white"
 		}
 	}
 
@@ -24125,6 +24184,10 @@ REPLACE:je_tp_tsar_gendarme_of_europe = { # Nicholas I
 		}
 		else_if = {
 			limit = {
+				OR = {
+					c:RUS ?= owner
+					owner.top_overlord ?= c:RUS
+				}
 				is_in_geographic_region = geographic_region_diocese_of_kamchatka
 				je_tp_gendarme_of_europe_state_is_sufficiently_orthodox = no
 			}
@@ -24180,6 +24243,10 @@ REPLACE:je_tp_tsar_gendarme_of_europe = { # Nicholas I
 		}
 		if = {
 			limit = {
+				OR = {
+					c:RUS ?= owner
+					owner.top_overlord ?= c:RUS
+				}
 				is_in_geographic_region = geographic_region_diocese_of_kamchatka
 			}
 			if = {
@@ -24468,6 +24535,12 @@ REPLACE:je_tp_tsar_crown_of_perfection = { # Nixa (Nicholas Alexandrovich)
 				is_incorporated = yes
 			}
 			value = "emperor_and_autocrat_golden_yellow"
+		}
+		else_if = {
+			limit = {
+				owner ?= c:RUS
+			}
+			value = "white"
 		}
 	}
 
@@ -24810,6 +24883,13 @@ REPLACE:je_tp_tsar_heir_of_alexander = { # Nicholas II
 		}
 		else_if = {
 			limit = {
+				is_in_geographic_region = geographic_region_eastern_europe
+				je_tp_heir_of_alexander_state_owned_by_russia_or_subject = yes
+			}
+			value = "white"
+		}
+		else_if = {
+			limit = {
 				je_tp_heir_of_alexander_state_is_far_east_annexation_target = yes
 				je_tp_heir_of_alexander_state_owned_by_russia_or_subject = yes
 			}
@@ -24834,6 +24914,12 @@ REPLACE:je_tp_tsar_heir_of_alexander = { # Nicholas II
 				}
 			}
 			value = "emperor_and_autocrat_golden_yellow"
+		}
+		else_if = {
+			limit = {
+				is_in_geographic_region = geographic_region_manchuria_old
+			}
+			value = "white"
 		}
 	}
 
@@ -25549,6 +25635,11 @@ REPLACE:je_tp_pool_suppress_revolts = {
 						subtract = 1
 					}
 				}
+				clamp_variable = {
+					name = tp_suppress_revolts_var
+					max = tsarpoints_goal_duration_months_value
+					min = 0
+				}
 			}
 		}
 	}
@@ -25744,6 +25835,11 @@ REPLACE:je_tp_pool_cultural_dominance = {
 						name = tp_cultural_dominance_var
 						subtract = 1
 					}
+				}
+				clamp_variable = {
+					name = tp_cultural_dominance_var
+					max = tsarpoints_goal_duration_months_value
+					min = 0
 				}
 			}
 		}

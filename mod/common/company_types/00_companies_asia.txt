@@ -122,6 +122,10 @@ company_imperial_arsenal = {
 
 	possible = {
 		has_technology_researched = hydraulic_cranes
+		any_scope_state = {
+			state_region = s:STATE_EASTERN_THRACE
+			is_incorporated = yes
+		}
 		has_building_levels_in_state_region = {
 			region = STATE_EASTERN_THRACE
 			building = building_shipyard
@@ -235,11 +239,12 @@ company_allatini_mills = {
 
 	building_types = {
 		building_wheat_farm
-		building_rye_farm
+		building_food_industry
 	}
 
 	extension_building_types = {
-		building_food_industry
+		building_rye_farm
+		building_glassworks
 	}
 
 	possible_prestige_goods = {
@@ -269,6 +274,10 @@ company_allatini_mills = {
 		NOR = {
 			has_modifier = sick_man_of_europe
 			is_country_type = unrecognized
+		}
+		any_scope_state = {
+			state_region = s:STATE_ATTICA
+			is_incorporated = yes
 		}
 		has_building_levels_in_state_region = {
 			region = STATE_ATTICA
@@ -551,6 +560,7 @@ company_tata = {
 company_sunhwaguk = {
 	icon = "gfx/interface/icons/company_icons/historical_company_icons/korea_sunhwaguk.dds"
 	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_plantation.dds"
+	category = bureaucrat_owned
 
 	flavored_company = yes
 
@@ -588,7 +598,7 @@ company_sunhwaguk = {
 	}
 
 	possible = {
-		has_technology_researched = central_planning
+		has_technology_researched = joint_stock_companies
 		any_scope_state = {
 			state_region = {
 				is_homeland = cu:korean
@@ -673,6 +683,10 @@ company_nam_dinh = {
 	}
 
 	possible = {
+		any_scope_state = {
+			state_region = s:STATE_BANGKOK
+			is_incorporated = yes
+		}
 		has_building_levels_in_state_region = {
 			region = STATE_BANGKOK
 			building = building_textile_mill
@@ -899,6 +913,10 @@ company_william_sandford = {
 
 	possible = {
 		has_technology_researched = bessemer_process
+		any_scope_state = {
+			state_region = s:STATE_NEW_SOUTH_WALES
+			is_incorporated = yes
+		}
 		has_building_levels_in_state_region = {
 			region = STATE_NEW_SOUTH_WALES
 			building = building_steel_mill
@@ -974,6 +992,10 @@ company_b_grimm = {
 	}
 
 	possible = {
+		any_scope_state = {
+			state_region = s:STATE_BANGKOK
+			is_incorporated = yes
+		}
 		has_building_levels_in_state_region = {
 			region = STATE_BANGKOK
 			building = building_rice_farm

@@ -110,6 +110,10 @@ company_mate_gavrilovic = {
 	}
 
 	possible = {
+		any_scope_state = {
+			state_region = s:STATE_ATTICA
+			is_incorporated = yes
+		}
 		has_building_levels_in_state_region = {
 			region = STATE_ATTICA
 			building = building_food_industry
@@ -329,6 +333,17 @@ company_jakub_klein = {
 
 	extension_building_types = {
 		building_chemical_plant
+	}
+
+	possible_prestige_goods = {
+		prestige_good_generic_paper
+	}
+
+	prestige_goods_trigger = {
+		custom_tooltip = {
+			text = je_prestige_goods_paper_complete_tt
+			has_variable = prestige_good_generic_paper_var
+		}
 	}
 
 	potential = {
@@ -569,6 +584,17 @@ company_oesterreichisch_alpine_montangesellschaft = {
 
 	extension_building_types = {
 		building_railway
+	}
+
+	possible_prestige_goods = {
+		prestige_good_generic_steel
+	}
+
+	prestige_goods_trigger = {
+		custom_tooltip = {
+			text = je_prestige_goods_steel_complete_tt
+			has_variable = prestige_good_generic_steel_var
+		}
 	}
 
 	potential = {

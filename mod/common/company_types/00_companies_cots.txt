@@ -205,6 +205,10 @@ company_pernambuco_textiles = {
 	}
 
 	possible = {
+		any_scope_state = {
+			state_region = s:STATE_RIO_DE_JANEIRO
+			is_incorporated = yes
+		}
 		has_building_levels_in_state_region = {
 			region = STATE_RIO_DE_JANEIRO
 			building = building_textile_mill
@@ -243,6 +247,7 @@ company_pernambuco_textiles = {
 company_fundicao_ipanema = {
 	icon = "gfx/interface/icons/company_icons/historical_company_icons/brazil_fundicao_ipanema.dds"
 	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_mining.dds"
+	category = bureaucrat_owned
 
 	flavored_company = yes
 
@@ -282,6 +287,10 @@ company_fundicao_ipanema = {
 	}
 
 	possible = {
+		any_scope_state = {
+			state_region = s:STATE_RIO_DE_JANEIRO
+			is_incorporated = yes
+		}
 		has_building_levels_in_state_region = {
 			region = STATE_RIO_DE_JANEIRO
 			building = building_steel_mill
@@ -365,6 +374,10 @@ company_rossi = {
 	}
 
 	possible = {
+		any_scope_state = {
+			state_region = s:STATE_RIO_DE_JANEIRO
+			is_incorporated = yes
+		}
 		has_building_levels_in_state_region = {
 			region = STATE_RIO_DE_JANEIRO
 			building = building_arms_industry
@@ -432,6 +445,10 @@ company_estanifera_llallagua = {
 	}
 
 	possible = {
+		any_scope_state = {
+			state_region = s:STATE_LIMA
+			is_incorporated = yes
+		}
 		has_building_levels_in_state_region = {
 			region = STATE_LIMA
 			building = building_lead_mine
@@ -487,7 +504,7 @@ company_argentinian_wine = {
 	}
 
 	possible = {
-		has_technology_researched = central_planning
+		has_technology_researched = joint_stock_companies
 		any_scope_state = {
 			region = sr:region_la_plata
 			is_incorporated = yes
@@ -504,7 +521,7 @@ company_argentinian_wine = {
 	}
 
 	ai_will_do = {
-		has_technology_researched = central_planning
+		has_technology_researched = joint_stock_companies
 		any_scope_state = {
 			region = sr:region_la_plata
 			is_incorporated = yes
@@ -559,6 +576,10 @@ company_sudamericana_de_vapores = {
 
 	possible = {
 		has_technology_researched = screw_frigate
+		any_scope_state = {
+			state_region = s:STATE_BUENOS_AIRES
+			is_incorporated = yes
+		}
 		has_building_levels_in_state_region = {
 			region = STATE_BUENOS_AIRES
 			building = building_shipyard
@@ -627,6 +648,10 @@ company_electricidad_de_caracas = {
 
 	possible = {
 		has_technology_researched = electrical_generation
+		any_scope_state = {
+			state_region = s:STATE_MIRANDA
+			is_incorporated = yes
+		}
 		has_building_levels_in_state_region = {
 			region = STATE_MIRANDA
 			building = building_power_plant
@@ -772,6 +797,10 @@ company_eea = {
 
 	possible = {
 		has_technology_researched = electrical_generation
+		any_scope_state = {
+			state_region = s:STATE_LIMA
+			is_incorporated = yes
+		}
 		has_building_levels_in_state_region = {
 			region = STATE_LIMA
 			building = building_power_plant

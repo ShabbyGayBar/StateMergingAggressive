@@ -2056,6 +2056,10 @@ REPLACE:building_port = {
 		}
 	}
 
+	should_auto_expand = {
+		default_auto_expand_rule = yes
+	}
+
 	ownership_type = self
 
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
@@ -2370,6 +2374,22 @@ REPLACE:building_trade_center = {
 
 	can_build_private = {
 		trade_center_construction_allowed = yes
+	}
+
+	should_auto_expand = {
+		occupancy >= 0.8
+		OR = {
+			cash_reserves_ratio > 0.5
+			is_subsidized = yes
+		}
+		state = {
+			trade_capacity_delta <= 0
+		}
+		NOT = { is_under_construction = yes }
+	}
+
+	can_downsize = {
+		trade_center_downsizing_allowed = yes
 	}
 
 	ownership_type = self
